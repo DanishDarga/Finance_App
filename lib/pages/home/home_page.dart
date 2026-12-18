@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Transaction;
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:file_picker/file_picker.dart';
@@ -220,15 +219,6 @@ class _HomePageState extends State<HomePage> {
                   ),
                   value: themeProvider.isDarkMode,
                   onChanged: (_) {
-                    // #region agent log
-                    try {
-                      final f = File(r'c:\finance_app\.cursor\debug.log');
-                      f.writeAsStringSync(
-                        '${f.existsSync() ? f.readAsStringSync() : ""}\n{"id":"log_${DateTime.now().millisecondsSinceEpoch}","timestamp":${DateTime.now().millisecondsSinceEpoch},"location":"home_page.dart:199","message":"Theme toggle switch changed","data":{"currentIsDarkMode":${themeProvider.isDarkMode}},"sessionId":"debug-session","runId":"run1","hypothesisId":"A"}\n',
-                        mode: FileMode.append,
-                      );
-                    } catch (_) {}
-                    // #endregion
                     themeProvider.toggleTheme();
                   },
                 );

@@ -5,7 +5,6 @@
 *.swp
 .DS_Store
 .atom/
-.build/
 .buildlog/
 .history
 .svn/
@@ -18,10 +17,8 @@ migrate_working_dir/
 *.iws
 .idea/
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
+# Visual Studio Code
+.vscode/
 
 # Flutter/Dart/Pub related
 **/doc/api/
@@ -32,6 +29,7 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+analysis_output.txt
 
 # Symbolication related
 app.*.symbols
@@ -39,7 +37,26 @@ app.*.symbols
 # Obfuscation related
 app.*.map.json
 
+# Generated dependencies
+node_modules/
+package-lock.json
+
 # Android Studio will place build artifacts here
 /android/app/debug
 /android/app/profile
 /android/app/release
+/android/.gradle/
+/android/build/
+*.apk
+*.aab
+
+# Signing and environment files
+*.jks
+*.keystore
+key.properties
+.env
+.env.*
+!.env.example
+
+# Cursor and local debugging
+.cursor/
